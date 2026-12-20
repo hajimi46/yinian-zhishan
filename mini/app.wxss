@@ -1,0 +1,109 @@
+/**app.wxss**/
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+page {
+  background: #f6f6f6;
+}
+view, text {
+  box-sizing: border-box;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", Helvetica, sans-serif;
+}
+.hover {
+  opacity: 0.75;
+}
+
+/* 页面根容器 */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f6f6f6;
+}
+.scroll-area {
+  flex: 1;
+  width: 100%;
+}
+
+/* 顶部标题栏 */
+.nav-header {
+  display: none;
+}
+.nav-title {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+.nav-back {
+  position: absolute;
+  left: 24rpx;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-back-img {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+/* 自定义底部 tabBar */
+.tabbar {
+  height: 110rpx;
+  background: #fff;
+  display: flex;
+  flex-direction: row;
+  border-top: 1rpx solid #ededed;
+  flex-shrink: 0;
+  position: relative;
+}
+.tabbar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tabbar-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-bottom: 6rpx;
+}
+.tabbar-text {
+  font-size: 22rpx;
+  color: #9a9a9a;
+}
+.tabbar-item.on .tabbar-text {
+  color: #f26522;
+}
+
+/* 通用橙色按钮 */
+.primary-btn {
+  background: linear-gradient(90deg, #ff8a3d, #f26522);
+  color: #fff;
+  font-size: 30rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  padding: 20rpx 0;
+}
+.ghost-btn {
+  background: #fff;
+  color: #f26522;
+  font-size: 30rpx;
+  text-align: center;
+  border: 1rpx solid #f26522;
+  border-radius: 44rpx;
+  padding: 18rpx 0;
+}
+
+/* 空状态 */
+.empty-state {
+  padding: 80rpx 0;
+  text-align: center;
+  color: #bbb;
+  font-size: 26rpx;
+}

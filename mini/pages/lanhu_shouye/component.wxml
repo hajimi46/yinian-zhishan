@@ -1,0 +1,94 @@
+<view class="page">
+  <scroll-view class="scroll-area" scroll-y>
+    <!-- 顶部轮播banner -->
+    <view class="banner">
+      <swiper class="banner-swiper" indicator-dots="{{true}}" indicator-active-color="#fff"
+              current="{{currentBanner}}" duration="{{500}}" circular="{{true}}"
+              bindchange="onBannerChange">
+        <swiper-item wx:for="{{banners}}" wx:key="image" data-index="{{index}}">
+          <view class="banner-slide" bindtap="goActivityDetail">
+            <image class="banner-img" src="{{item.image}}" mode="aspectFill"></image>
+            <view class="banner-mask"></view>
+            <view class="banner-caption">
+              <text class="banner-title">{{item.title}}</text>
+              <text class="banner-sub">{{item.sub}}</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 通知条 -->
+    <view class="notice-bar" bindtap="goActivityDetail" hover-class="hover">
+      <image class="notice-icon" src="/img/img/home/xiaolaba.png"></image>
+      <text class="notice-text">{{notice}}</text>
+      <text class="notice-arrow">›</text>
+    </view>
+
+    <!-- 五个功能入口 -->
+    <view class="entry-grid">
+      <view class="entry-item" wx:for="{{entries}}" wx:key="key" data-key="{{item.key}}" bindtap="onEntryTap" hover-class="hover">
+        <view class="entry-icon-wrap"><image class="entry-icon" src="{{item.icon}}"></image></view>
+        <text class="entry-text">{{item.text}}</text>
+      </view>
+    </view>
+
+    <!-- Tab切换 -->
+    <view class="seg-tabs">
+      <text class="seg-tab {{activeTab === 'enterprise' ? 'active' : ''}}" data-tab="enterprise" bindtap="onTab">爱心企业</text>
+      <text class="seg-tab {{activeTab === 'volunteer' ? 'active' : ''}}" data-tab="volunteer" bindtap="onTab">个人志愿者</text>
+    </view>
+
+    <!-- 加载失败态：可见提示 + 重试，避免白屏 -->
+    <view class="empty-state" wx:if="{{loadFailed}}">
+      <image class="empty-illustration" src="/images/beauty/empty-box.jpg" mode="aspectFit"></image>
+      <text class="empty-text">网络异常，数据加载失败</text>
+      <view class="retry-btn" bindtap="onRetry" hover-class="hover">点击重试</view>
+    </view>
+
+    <!-- 爱心企业列表 -->
+    <view class="card-list" wx:if="{{activeTab === 'enterprise'}}">
+      <view class="org-card" wx:for="{{enterprises}}" wx:key="id" data-id="{{item.id}}" bindtap="goEnterprise" hover-class="hover">
+        <image class="org-cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="org-info">
+          <text class="org-name">{{item.name}}</text>
+          <view class="org-metrics">
+            <view class="metric"><text class="metric-label">服务时长</text><text class="metric-value">{{item.hours}}</text><text class="metric-unit">h</text></view>
+            <view class="metric"><text class="metric-label">爱心次数</text><text class="metric-value">{{item.loves}}</text><text class="metric-unit">次</text></view>
+            <view class="metric"><text class="metric-label">爱心金额</text><text class="metric-value">{{item.amount}}</text><text class="metric-unit">元</text></view>
+          </view>
+          <text class="org-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 个人志愿者列表 -->
+    <view class="card-list" wx:else>
+      <view class="vol-card" wx:for="{{volunteers}}" wx:key="name">
+        <image class="vol-avatar" src="/img/img/morentouxiang.png"></image>
+        <view class="vol-info">
+          <text class="vol-name">{{item.name}}</text>
+          <text class="vol-meta">服务 {{item.hours}} · 爱心 {{item.loves}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="list-end">— 下拉查看更多 —</view>
+  </scroll-view>
+
+  <!-- 自定义底部tabBar（用真实图标，可切换） -->
+  <view class="tabbar">
+    <view class="tabbar-item {{currentTab === 'home' ? 'on' : ''}}" data-tab="home" data-url="/pages/lanhu_shouye/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="{{currentTab === 'home' ? '/img/img/botton/home_act.png' : '/img/img/botton/home.png'}}"></image>
+      <text class="tabbar-text">首页</text>
+    </view>
+    <view class="tabbar-item {{currentTab === 'activity' ? 'on' : ''}}" data-tab="activity" data-url="/pages/lanhu_zhiyuanhuodong/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="{{currentTab === 'activity' ? '/img/img/botton/sign_act.png' : '/img/img/botton/sign.png'}}"></image>
+      <text class="tabbar-text">食堂签到</text>
+    </view>
+    <view class="tabbar-item {{currentTab === 'my' ? 'on' : ''}}" data-tab="my" data-url="/pages/lanhu_wode/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="{{currentTab === 'my' ? '/img/img/botton/my_act.png' : '/img/img/botton/my.png'}}"></image>
+      <text class="tabbar-text">我的</text>
+    </view>
+  </view>
+</view>

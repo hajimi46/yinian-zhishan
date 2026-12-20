@@ -1,0 +1,71 @@
+<view class="page act-page">
+  <!-- 自定义导航栏：浅黄渐变 + 返回箭头 + 橙色标题 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="custom-nav-bar">
+      <view class="nav-back" bindtap="onBack"><image class="nav-back-img" src="/img/img/common/return.png"></image></view>
+      <text class="custom-nav-title">志愿活动</text>
+    </view>
+  </view>
+
+  <scroll-view class="scroll-area" scroll-y>
+    <!-- 状态筛选（贴在黄色头部下方） -->
+    <view class="filter-bar">
+      <text wx:for="{{filters}}" wx:key="key" class="filter-item {{activeFilter === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="onFilter">{{item.label}}</text>
+    </view>
+
+    <!-- 搜索框 + 搜索按钮 + iOS 开关 -->
+    <view class="tool-bar">
+      <view class="search-box">
+        <image class="search-icon" src="/img/img/home/search.png"></image>
+        <input class="search-input" placeholder="请输入志愿活动名字搜索" bindinput="onKeyword" bindconfirm="onSearch" value="{{keyword}}"></input>
+      </view>
+      <view class="search-btn" bindtap="onSearch" hover-class="hover">搜索</view>
+      <view class="joined-toggle" bindtap="toggleJoined" hover-class="hover">
+        <view class="switch {{onlyJoined ? 'on' : ''}}"><view class="switch-knob"></view></view>
+        <text class="joined-label">只看已报名</text>
+      </view>
+    </view>
+
+    <!-- 活动列表：左图右文卡片 -->
+    <view class="activity-list">
+      <view class="activity-card" wx:for="{{activities}}" wx:key="id" data-id="{{item.id}}" bindtap="onCardTap" hover-class="hover">
+        <image class="activity-cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="activity-body">
+          <text class="activity-title">{{item.title}}</text>
+          <view class="line"><text class="line-key">报名截止时间：</text><text class="deadline">{{item.deadline}}</text></view>
+          <view class="line"><image class="line-icon" src="/img/img/activities/time.png"></image><text class="line-value">{{item.time}}</text></view>
+          <view class="line"><image class="line-icon" src="/img/img/activities/place.png"></image><text class="line-value place">{{item.place}}</text></view>
+          <view class="activity-foot">
+            <text class="joined-count">已有{{item.joined}}人报名<text wx:if="{{item.waitlist > 0}}" class="waitlist-count"> · 候补{{item.waitlist}}人</text></text>
+            <text class="status-tag {{item.joinedByMe ? 'ok' : ''}} {{item.waitlistedByMe ? 'waiting' : ''}}">{{item.statusText}}</text>
+            <view class="action-btn {{item.btnStyle}}" data-id="{{item.id}}" catchtap="onAction">{{item.btnText}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{loadFailed}}" class="empty-state fail-state">
+      <image class="empty-illustration" src="/images/beauty/empty-box.jpg" mode="aspectFit"></image>
+      <text>网络异常，活动加载失败</text>
+      <view class="retry-btn" bindtap="onRetry" hover-class="hover">点击重试</view>
+    </view>
+    <view wx:elif="{{activities.length === 0}}" class="empty-state">
+      <image class="empty-illustration empty-illustration-sm" src="/images/beauty/empty-box.jpg" mode="aspectFit"></image>
+      <view>暂无符合条件的活动</view>
+    </view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tabbar-item" data-tab="home" data-url="/pages/lanhu_shouye/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/home.png"></image>
+      <text class="tabbar-text">首页</text>
+    </view>
+    <view class="tabbar-item on" data-tab="activity" data-url="/pages/lanhu_zhiyuanhuodong/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/sign_act.png"></image>
+      <text class="tabbar-text">签到</text>
+    </view>
+    <view class="tabbar-item" data-tab="my" data-url="/pages/lanhu_wode/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/my.png"></image>
+      <text class="tabbar-text">我的</text>
+    </view>
+  </view>
+</view>

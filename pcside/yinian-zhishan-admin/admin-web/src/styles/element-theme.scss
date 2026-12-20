@@ -1,0 +1,10 @@
+/* 全局样式 + Element Plus 主题覆盖 */
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  $colors: (
+    'primary': ('base': #F26522),
+    'success': ('base': #18a058),
+    'warning': ('base': #e6a23c),
+    'danger': ('base': #d03050),
+    'info': ('base': #909399)
+  )
+);

@@ -1,0 +1,93 @@
+<view class="page info-page">
+  <!-- 自定义导航栏：浅黄底 + 橙色标题 + 返回箭头 -->
+  <view class="nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-bar">
+      <view class="nav-back" bindtap="onBack" hover-class="hover">
+        <image class="nav-back-img" src="/img/img/common/return.png"></image>
+      </view>
+      <text class="nav-title">我的信息</text>
+    </view>
+  </view>
+
+  <scroll-view class="scroll-area" scroll-y>
+    <!-- 顶部黄色渐变 + 头像 -->
+    <view class="head-area">
+      <view class="avatar-wrap" bindtap="onChangeAvatar" hover-class="hover">
+        <image class="avatar" src="{{avatar}}" mode="aspectFill"></image>
+        <view class="avatar-edit">
+          <view class="pencil"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 信息卡片 -->
+    <view class="info-card">
+      <!-- 编辑按钮单独一行，避免与姓名值重叠 -->
+      <view class="card-toolbar">
+        <view class="edit-btn" bindtap="onToggleEdit" hover-class="hover">
+          <text class="edit-list-icon">☰</text>
+          <text>{{editing ? '完成' : '编辑'}}</text>
+        </view>
+      </view>
+
+      <view class="info-row" wx:for="{{fields}}" wx:key="key">
+        <text class="info-label">{{item.label}}</text>
+
+        <!-- 编辑态：按字段类型渲染不同控件 -->
+        <block wx:if="{{editing}}">
+          <!-- 性别：单选 -->
+          <view wx:if="{{item.type === 'gender'}}" class="info-gender">
+            <view class="gender-opt {{item.value === g ? 'on' : ''}}"
+                  wx:for="{{genderOptions}}" wx:for-item="g" wx:key="*this"
+                  data-key="{{item.key}}" data-value="{{g}}" bindtap="onGender">
+              <view class="gender-dot"></view><text>{{g}}</text>
+            </view>
+          </view>
+          <!-- 身份 / 职业类型：选择器 -->
+          <picker wx:elif="{{item.type === 'picker'}}" range="{{item.options}}"
+                  data-key="{{item.key}}" data-options="{{item.options}}" bindchange="onPicker">
+            <view class="info-picker {{item.value ? '' : 'empty'}}">
+              <text>{{item.value || '请选择' + item.label}}</text><text class="picker-arrow">▾</text>
+            </view>
+          </picker>
+          <!-- 出生日期：日期选择器 -->
+          <picker wx:elif="{{item.type === 'date'}}" mode="date" value="{{item.value || '2000-01-01'}}"
+                  start="1930-01-01" end="2026-12-31" fields="day" data-key="{{item.key}}" bindchange="onDate">
+            <view class="info-picker {{item.value ? '' : 'empty'}}">
+              <text>{{item.value || '请选择出生日期'}}</text><text class="picker-arrow">▾</text>
+            </view>
+          </picker>
+          <!-- 只读：年龄（由出生日期计算） -->
+          <text wx:elif="{{item.type === 'readonly'}}" class="info-value">{{item.value || '—'}} 岁</text>
+          <!-- 文本框：姓名 / 公司 / 电话 -->
+          <input wx:else class="info-input" value="{{item.value}}"
+                 data-key="{{item.key}}" bindinput="onInput"
+                 placeholder="请填写{{item.label}}" placeholder-class="input-ph" />
+        </block>
+
+        <!-- 非编辑态：纯文本展示 -->
+        <text wx:else class="info-value {{item.value ? '' : 'empty'}}">{{item.value || '未填写'}}</text>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-wrap">
+      <view class="save-btn" bindtap="onSave" hover-class="hover">保存</view>
+    </view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tabbar-item" data-tab="home" data-url="/pages/lanhu_shouye/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/home.png"></image>
+      <text class="tabbar-text">首页</text>
+    </view>
+    <view class="tabbar-item" data-tab="activity" data-url="/pages/lanhu_zhiyuanhuodong/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/sign.png"></image>
+      <text class="tabbar-text">签到</text>
+    </view>
+    <view class="tabbar-item on" data-tab="my" data-url="/pages/lanhu_wode/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/my_act.png"></image>
+      <text class="tabbar-text">我的</text>
+    </view>
+  </view>
+</view>

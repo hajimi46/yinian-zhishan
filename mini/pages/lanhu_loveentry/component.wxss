@@ -1,0 +1,148 @@
+.entry-page {
+  background: linear-gradient(180deg, #ffe6b0, #fff6e4);
+}
+.status-bar {
+  background: #ffe6b0;
+  flex-shrink: 0;
+}
+.nav-bar {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.nav-back {
+  position: absolute;
+  left: 24rpx;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-back-img {
+  width: 34rpx;
+  height: 34rpx;
+  filter: brightness(0);
+}
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+.scroll-area {
+  background: transparent;
+}
+.form-card {
+  margin: 20rpx 24rpx 0;
+  background: transparent;
+}
+.form-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 110rpx;
+  border-bottom: 1rpx solid #e8dcc2;
+}
+.form-label {
+  width: 170rpx;
+  flex-shrink: 0;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+.picker-box {
+  flex: 1;
+  background: #fff;
+  border-radius: 28rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+  color: #333;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.picker-box.ph {
+  color: #bbb;
+}
+.picker-arrow {
+  color: #999;
+  font-size: 24rpx;
+}
+.form-input {
+  flex: 1;
+  background: #fff;
+  border-radius: 28rpx;
+  height: 64rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+  color: #333;
+}
+.ph {
+  color: #bbb;
+}
+.add-sign {
+  font-size: 40rpx;
+  color: #666;
+  margin-left: 16rpx;
+  width: 40rpx;
+  text-align: center;
+}
+.img-row {
+  align-items: flex-start;
+  padding-top: 28rpx;
+  border-bottom: none;
+}
+.upload-box {
+  width: 200rpx;
+  height: 200rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.upload-img {
+  width: 100%;
+  height: 100%;
+}
+.upload-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.upload-plus {
+  font-size: 72rpx;
+  color: #bbb;
+  line-height: 1;
+}
+.upload-tip {
+  font-size: 22rpx;
+  color: #bbb;
+  margin-top: 12rpx;
+}
+.bottom-space {
+  height: 40rpx;
+}
+.submit-bar {
+  background: transparent;
+  padding: 16rpx 24rpx 28rpx;
+  flex-shrink: 0;
+}
+.submit-btn {
+  background: linear-gradient(90deg, #ff9a4d, #f47b1f);
+  color: #fff;
+  font-size: 30rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  padding: 20rpx 0;
+  width: 180rpx;
+  margin: 0 auto;
+  box-shadow: 0 8rpx 20rpx rgba(244, 123, 31, 0.25);
+}

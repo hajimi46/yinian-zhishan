@@ -1,0 +1,27 @@
+:root {
+  --yn-primary: #F26522;
+  --yn-gradient: linear-gradient(90deg, #FF8A3D, #F26522);
+  --yn-bg: #F6F6F6;
+  --el-color-primary: #F26522;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: #303133;
+  background: var(--yn-bg);
+}
+
+a { text-decoration: none; color: inherit; }
+
+.yn-gradient-bg { background: var(--yn-gradient); }
+
+/* 登录页覆盖 el-input 焦点色 */
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--yn-primary) inset !important;
+}

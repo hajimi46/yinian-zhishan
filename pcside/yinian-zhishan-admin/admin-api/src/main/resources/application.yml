@@ -1,0 +1,58 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: yinian-admin-api
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/yinian_zhishan?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: LMQlmq824824
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+  web:
+    cors:
+      allowed-origin-patterns: "*"
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      # Logic delete is handled manually in service layer (deleted_at datetime).
+      # MyBatis-Plus auto logic-delete is disabled because '= NULL' SQL is invalid.
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# 应用自定义配置
+app:
+  version: 1.0.0
+  jwt:
+    # Base64 编码的密钥(>=32字节)。生产环境请通过环境变量覆盖
+    secret: ${JWT_SECRET:cmluaWFuLXpoaXNoYW4tYWRtaW4tand0LXNlY3JldC1rZXktMjAyNi1sb25nLWVub3VnaA==}
+    access-token-ttl-hours: 8
+    refresh-token-ttl-days: 7
+  security:
+    max-login-fail: 5
+    lock-minutes: 15
+  upload:
+    dir: uploads
+    max-size-mb: 10
+  mp:
+    # dev-mode=true：小程序登录码直接作为 openid，本地联调无需微信后台；
+    # 上线时改为 false 并在 MpService.applyOpenid 接入微信 code2session。
+    dev-mode: true

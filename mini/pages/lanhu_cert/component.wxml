@@ -1,0 +1,42 @@
+<view class="page cert-page">
+  <!-- 状态栏占位 -->
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <!-- 自定义导航：返回 + 橙色标题 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack"><image class="nav-back-img" src="/img/img/common/return.png"></image></view>
+    <text class="nav-title">我的证书</text>
+  </view>
+
+  <scroll-view class="scroll-area" scroll-y>
+    <view class="total-block">
+      <text class="total-title">总共累计证书：{{count}}个</text>
+    </view>
+
+    <view class="cert-list">
+      <view class="cert-card" wx:for="{{list}}" wx:key="index">
+        <view class="cert-info">
+          <text class="cert-title">{{item.title}}</text>
+          <text class="cert-date">获得时间：{{item.date}}</text>
+        </view>
+        <view class="cert-btn" bindtap="onViewCert">查看证书</view>
+      </view>
+    </view>
+
+    <view class="list-end">没有更多了</view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tabbar-item" data-tab="home" data-url="/pages/lanhu_shouye/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/home.png"></image>
+      <text class="tabbar-text">首页</text>
+    </view>
+    <view class="tabbar-item" data-tab="activity" data-url="/pages/lanhu_zhiyuanhuodong/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/sign.png"></image>
+      <text class="tabbar-text">食堂签到</text>
+    </view>
+    <view class="tabbar-item on" data-tab="my" data-url="/pages/lanhu_wode/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/my_act.png"></image>
+      <text class="tabbar-text">我的</text>
+    </view>
+  </view>
+</view>

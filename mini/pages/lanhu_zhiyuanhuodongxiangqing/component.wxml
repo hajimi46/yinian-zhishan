@@ -1,0 +1,60 @@
+<view class="page detail-page" wx:if="{{activity}}">
+  <!-- 状态栏浅色占位，保证系统状态栏文字清晰 -->
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <scroll-view class="scroll-area" scroll-y>
+    <!-- 顶部大图 + 自定义返回 -->
+    <view class="detail-banner">
+      <image class="detail-cover" src="{{activity.cover}}" mode="aspectFill"></image>
+      <view class="banner-back" style="top: 20rpx;" bindtap="onBack">
+        <image class="nav-back-img" src="/img/img/common/return.png"></image>
+      </view>
+    </view>
+
+    <!-- 上浮白色卡片 -->
+    <view class="main-card">
+      <text class="detail-title">{{activity.title}}</text>
+
+      <view class="meta-row">
+        <view class="meta-left"><text class="meta-key">截止时间：</text><text class="meta-deadline">{{activity.deadline}}</text></view>
+        <text class="countdown">倒计时 {{countdownText}}</text>
+      </view>
+      <view class="quota-row">
+        <text class="meta-key">报名人数/剩余名额：</text>
+        <text class="quota-value">{{activity.joined}}/{{activity.quota}} 人<text wx:if="{{activity.waitlist > 0}}" class="waitlist-inline"> · 候补{{activity.waitlist}}人</text></text>
+      </view>
+
+      <!-- 活动规则 -->
+      <view class="section-title">活动规则</view>
+      <view class="rule-line"><text class="rule-key">活动时间：</text><image class="rule-icon" src="/img/img/activities/time.png"></image><text class="rule-value">{{activity.time}}</text></view>
+      <view class="rule-line"><text class="rule-key">活动状态：</text><text class="{{activity.joinedByMe || activity.waitlistedByMe ? 'state-ok' : 'state-normal'}}">{{activity.statusText}}</text></view>
+
+      <!-- 活动地点 -->
+      <view class="section-head">
+        <text class="section-title">活动地点</text>
+        <view class="nav-btn" bindtap="onNavigate">立即导航</view>
+      </view>
+      <view class="location-row">
+        <image class="location-icon" src="/img/img/activities/place.png"></image>
+        <text class="location-text">{{activity.place}}</text>
+        <text class="location-arrow">›</text>
+      </view>
+
+      <!-- 活动详情 -->
+      <view class="section-title detail-sec">活动详情</view>
+      <view class="detail-block"><text class="dot"></text><text class="block-text"><text class="block-label">内容：</text>{{activity.content}}</text></view>
+      <view class="detail-block"><text class="dot"></text><text class="block-text"><text class="block-label">意义：</text>{{activity.meaning}}</text></view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view class="action-bar">
+    <view class="join-btn {{activity.btnStyle}}" bindtap="onJoin" hover-class="hover">{{activity.btnText}}</view>
+    <view class="sign-btn {{signedIn ? 'signed' : ''}}" bindtap="onSignin" hover-class="hover">{{signedIn ? '已签到' : '立即签到'}}</view>
+  </view>
+
+  <view class="detail-fail" wx:if="{{loadFailed}}">
+    <text>活动详情加载失败，请检查网络</text>
+    <view class="retry-btn" bindtap="onRetry" hover-class="hover">点击重试</view>
+  </view>
+</view>

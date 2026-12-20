@@ -1,0 +1,78 @@
+<view class="page entry-page">
+  <!-- 状态栏占位 -->
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <!-- 自定义导航：返回 + 橙色标题 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack"><image class="nav-back-img" src="/img/img/common/return.png"></image></view>
+    <text class="nav-title">详情录入</text>
+  </view>
+
+  <scroll-view class="scroll-area" scroll-y>
+    <view class="form-card">
+      <!-- 活动地点 -->
+      <picker mode="selector" range="{{places}}" bindchange="onPlaceChange">
+        <view class="form-row">
+          <text class="form-label">活动地点：</text>
+          <view class="picker-box {{placeText ? '' : 'ph'}}">
+            {{placeText || '请选择活动地点'}}
+            <text class="picker-arrow">▾</text>
+          </view>
+        </view>
+      </picker>
+
+      <!-- 活动日期 -->
+      <picker mode="date" value="{{activityDate}}" start="2000-01-01" end="2030-12-31" bindchange="onActivityDate">
+        <view class="form-row">
+          <text class="form-label">活动日期：</text>
+          <view class="picker-box {{activityDate ? '' : 'ph'}}">
+            {{activityDate || '请选择活动日期'}}
+            <text class="picker-arrow">▾</text>
+          </view>
+        </view>
+      </picker>
+
+      <!-- 活动时间 -->
+      <picker mode="time" value="{{activityTime}}" bindchange="onActivityTime">
+        <view class="form-row">
+          <text class="form-label">活动时间：</text>
+          <view class="picker-box {{activityTime ? '' : 'ph'}}">
+            {{activityTime || '请选择活动时间'}}
+            <text class="picker-arrow">▾</text>
+          </view>
+        </view>
+      </picker>
+
+      <!-- 捐赠物品 -->
+      <view class="form-row">
+        <text class="form-label">捐赠物品：</text>
+        <input class="form-input" value="{{item}}" bindinput="onItemInput" placeholder="请输入捐赠物品" placeholder-class="ph" />
+        <text class="add-sign">⊕</text>
+      </view>
+
+      <!-- 捐赠金额 -->
+      <view class="form-row">
+        <text class="form-label">捐赠金额：</text>
+        <input class="form-input" value="{{amount}}" bindinput="onAmountInput" type="digit" placeholder="请输入捐赠金额" placeholder-class="ph" />
+      </view>
+
+      <!-- 物品图片 -->
+      <view class="form-row img-row">
+        <text class="form-label">物品图片：</text>
+        <view class="upload-box" bindtap="onChooseImage" hover-class="hover">
+          <image wx:if="{{imagePath}}" class="upload-img" src="{{imagePath}}" mode="aspectFill"></image>
+          <view wx:else class="upload-ph">
+            <text class="upload-plus">+</text>
+            <text class="upload-tip">点击上传图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <!-- 底部提交按钮 -->
+  <view class="submit-bar">
+    <view class="submit-btn" bindtap="onSubmit" hover-class="hover">提交</view>
+  </view>
+</view>

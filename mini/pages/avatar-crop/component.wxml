@@ -1,0 +1,25 @@
+<view class="crop-page">
+  <view class="canvas-wrap">
+    <canvas canvas-id="cropCanvas" class="crop-canvas" style="width:{{canvasSize}}px;height:{{canvasSize}}px;"
+            bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd"></canvas>
+  </view>
+
+  <!-- 顶部仅保留标题，避开右上角微信胶囊（···/退出） -->
+  <view class="top-bar" style="padding-top:{{statusBarHeight}}px;">
+    <view class="top-bar-inner">
+      <text class="bar-title">裁剪头像</text>
+    </view>
+  </view>
+
+  <!-- 底部操作区：提示 + 取消/完成，远离右上角胶囊 -->
+  <view class="bottom-bar">
+    <view class="tip">拖动图片调整位置 · 双指缩放</view>
+    <view class="bottom-actions">
+      <view class="bottom-btn cancel" bindtap="onCancel" hover-class="btn-hover">取消</view>
+      <view class="bottom-btn confirm" bindtap="onConfirm" hover-class="btn-hover">完成</view>
+    </view>
+  </view>
+
+  <!-- 离屏导出画布（隐藏在可视区外） -->
+  <canvas canvas-id="cropExport" class="export-canvas" style="width:{{outSize}}px;height:{{outSize}}px;"></canvas>
+</view>

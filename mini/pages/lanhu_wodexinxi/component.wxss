@@ -1,0 +1,252 @@
+.info-page {
+  background: #fff5e6;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* 自定义导航栏：浅黄底 + 橙色标题 */
+.nav {
+  background: linear-gradient(160deg, #ffd98a, #ffe9bf);
+  flex-shrink: 0;
+}
+.nav-bar {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.nav-back {
+  position: absolute;
+  left: 24rpx;
+  top: 0;
+  height: 88rpx;
+  width: 60rpx;
+  display: flex;
+  align-items: center;
+}
+.nav-back-img {
+  width: 34rpx;
+  height: 34rpx;
+  /* 白色箭头转黑，浅黄底上清晰 */
+  filter: brightness(0);
+}
+.nav-title {
+  font-size: 32rpx;
+  color: #f26522;
+  font-weight: 500;
+}
+
+.scroll-area {
+  flex: 1;
+  background: #fff5e6;
+}
+
+/* 顶部黄色渐变 + 头像 */
+.head-area {
+  height: 260rpx;
+  background: linear-gradient(160deg, #ffd98a, #ffe9bf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar-wrap {
+  position: relative;
+  width: 140rpx;
+  height: 140rpx;
+}
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: #fff;
+  border: 4rpx solid rgba(255, 255, 255, 0.9);
+}
+.avatar-edit {
+  position: absolute;
+  right: -2rpx;
+  bottom: 4rpx;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #f26522;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 8rpx rgba(242, 101, 34, 0.4);
+}
+/* 用 CSS 画一支小铅笔 */
+.pencil {
+  width: 8rpx;
+  height: 24rpx;
+  background: #fff;
+  transform: rotate(45deg);
+  border-radius: 2rpx;
+  position: relative;
+}
+.pencil::before {
+  content: '';
+  position: absolute;
+  top: -6rpx;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 4rpx solid transparent;
+  border-right: 4rpx solid transparent;
+  border-bottom: 8rpx solid #fff;
+}
+
+/* 信息卡片 */
+.info-card {
+  margin: 24rpx 24rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 16rpx 28rpx 8rpx;
+  box-shadow: 0 6rpx 24rpx rgba(242, 101, 34, 0.06);
+}
+/* 编辑按钮独立一行，靠右 */
+.card-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 60rpx;
+  border-bottom: 1rpx solid #f2f2f2;
+}
+.edit-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 26rpx;
+  color: #666;
+}
+.edit-list-icon {
+  font-size: 26rpx;
+  margin-right: 8rpx;
+  color: #888;
+}
+.info-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 88rpx;
+  border-bottom: 1rpx solid #f2f2f2;
+}
+.info-row:last-child {
+  border-bottom: none;
+}
+.info-label {
+  width: 180rpx;
+  flex-shrink: 0;
+  font-size: 29rpx;
+  color: #333;
+}
+.info-value {
+  flex: 1;
+  text-align: right;
+  font-size: 29rpx;
+  color: #333;
+  padding-right: 8rpx;
+}
+.info-value.empty {
+  color: #bbb;
+}
+.info-input {
+  flex: 1;
+  text-align: right;
+  font-size: 29rpx;
+  color: #f26522;
+  background: #fff8f0;
+  border-radius: 8rpx;
+  padding: 8rpx 16rpx;
+}
+.input-ph {
+  color: #ccc;
+}
+/* 编辑态：选择器显示 */
+.info-picker {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 29rpx;
+  color: #f26522;
+  background: #fff8f0;
+  border-radius: 8rpx;
+  padding: 8rpx 16rpx;
+  box-sizing: border-box;
+}
+.info-picker.empty { color: #ccc; }
+.picker-arrow { margin-left: 12rpx; color: #f26522; }
+/* 编辑态：性别单选 */
+.info-gender {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 40rpx;
+}
+.gender-opt {
+  display: flex;
+  align-items: center;
+  font-size: 29rpx;
+  color: #999;
+}
+.gender-dot {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ccc;
+  margin-right: 10rpx;
+  box-sizing: border-box;
+}
+.gender-opt.on { color: #f26522; }
+.gender-opt.on .gender-dot {
+  border: 8rpx solid #f26522;
+  background: #fff;
+}
+
+/* 保存按钮：缩短居中 */
+.save-wrap {
+  padding: 44rpx 24rpx 60rpx;
+  display: flex;
+  justify-content: center;
+}
+.save-btn {
+  width: 60%;
+  background: linear-gradient(90deg, #ffa45c, #f26522);
+  color: #fff;
+  font-size: 30rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  padding: 22rpx 0;
+  box-shadow: 0 8rpx 20rpx rgba(242, 101, 34, 0.25);
+}
+
+/* 底部 tabbar */
+.tabbar {
+  height: 110rpx;
+  background: #fff;
+  border-top: 1rpx solid #f0f0f0;
+  display: flex;
+  flex-shrink: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tabbar-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-bottom: 6rpx;
+}
+.tabbar-text {
+  font-size: 22rpx;
+  color: #999;
+}
+.tabbar-item.on .tabbar-text {
+  color: #f26522;
+}

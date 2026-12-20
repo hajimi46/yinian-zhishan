@@ -1,0 +1,53 @@
+<view class="page">
+  <!-- 上传 logo -->
+  <view class="logo-upload" bindtap="chooseLogo">
+    <view class="logo-box" wx:if="{{!logoUrl}}">
+      <text class="logo-plus">+</text>
+      <text class="logo-tip">上传logo</text>
+    </view>
+    <image class="logo-img" wx:else src="{{logoUrl}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form">
+    <view class="form-row">
+      <text class="label">名称：</text>
+      <input class="input" placeholder="请输入企业名称" value="{{name}}" bindinput="onName" />
+      <view class="clear" wx:if="{{name}}" catchtap="clearName">×</view>
+    </view>
+
+    <view class="form-row">
+      <text class="label">企业类型：</text>
+      <input class="input" placeholder="请输入企业类型" value="{{companyType}}" bindinput="onCompanyType" />
+      <view class="clear" wx:if="{{companyType}}" catchtap="clearCompanyType">×</view>
+    </view>
+
+    <view class="form-row">
+      <text class="label">联系人姓名：</text>
+      <input class="input" placeholder="请输入联系人姓名" value="{{contact}}" bindinput="onContact" />
+      <view class="clear" wx:if="{{contact}}" catchtap="clearContact">×</view>
+    </view>
+
+    <view class="form-row">
+      <text class="label">手机号码：</text>
+      <input class="input" type="number" maxlength="11" placeholder="请输入您的手机号码" value="{{phone}}" bindinput="onPhone" />
+      <view class="clear" wx:if="{{phone}}" catchtap="clearPhone">×</view>
+    </view>
+
+    <view class="form-row code-row">
+      <text class="label">验证码：</text>
+      <input class="input code-input" type="number" maxlength="6" placeholder="请输入验证码" value="{{code}}" bindinput="onCode" />
+      <view class="code-btn {{counting > 0 ? 'disabled' : ''}}" bindtap="getCode">{{counting > 0 ? '重新获取(' + counting + 's)' : '获取验证码'}}</view>
+    </view>
+
+    <view class="agreement">
+      <view class="checkbox {{agreed ? 'checked' : ''}}" bindtap="toggleAgree">{{agreed ? '✓' : ''}}</view>
+      <view class="agreement-text">
+        <text>阅读并同意</text>
+        <text class="link" catchtap="showAgreement">《相关条款》</text>
+      </view>
+    </view>
+
+    <view class="submit-btn" bindtap="onRegister" hover-class="hover">注册</view>
+  </view>
+</view>

@@ -1,0 +1,90 @@
+.cert-page {
+  background: linear-gradient(180deg, #ffe9bf, #fff6e4 45%, #fff6e4);
+}
+.status-bar {
+  background: #ffe9bf;
+  flex-shrink: 0;
+}
+.nav-bar {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.nav-back {
+  position: absolute;
+  left: 24rpx;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-back-img {
+  width: 34rpx;
+  height: 34rpx;
+  filter: brightness(0);
+}
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #f26522;
+}
+.scroll-area {
+  background: transparent;
+}
+
+.total-block {
+  padding: 10rpx 40rpx 26rpx;
+}
+.total-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+}
+.cert-list {
+  padding: 0 24rpx;
+}
+.cert-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 22rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(180, 150, 100, 0.08);
+}
+.cert-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cert-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 16rpx;
+}
+.cert-date {
+  font-size: 24rpx;
+  color: #888;
+}
+.cert-btn {
+  background: linear-gradient(90deg, #ff9a4d, #f47b1f);
+  color: #fff;
+  font-size: 24rpx;
+  padding: 14rpx 24rpx;
+  border-radius: 32rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+.list-end {
+  text-align: center;
+  font-size: 24rpx;
+  color: #aaa;
+  padding: 16rpx 0 40rpx;
+}

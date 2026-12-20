@@ -1,0 +1,86 @@
+.hours-page {
+  background: linear-gradient(180deg, #ffe9bf, #fff6e4 45%, #fff6e4);
+}
+.status-bar {
+  background: #ffe9bf;
+  flex-shrink: 0;
+}
+.back-bar {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  padding-left: 24rpx;
+  flex-shrink: 0;
+}
+.nav-back {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-back-img {
+  width: 34rpx;
+  height: 34rpx;
+  filter: brightness(0);
+}
+.scroll-area {
+  background: transparent;
+}
+
+.total-block {
+  padding: 10rpx 40rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+}
+.total-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+.total-value {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #a89070;
+}
+
+.record-list {
+  padding: 0 24rpx;
+}
+.record-card {
+  background: #fffdf8;
+  border-radius: 16rpx;
+  padding: 28rpx 30rpx;
+  margin-bottom: 22rpx;
+  box-shadow: 0 4rpx 16rpx rgba(180, 150, 100, 0.08);
+}
+.record-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 18rpx;
+}
+.record-line {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 10rpx;
+}
+.record-line:last-child {
+  margin-bottom: 0;
+}
+.record-key {
+  font-size: 25rpx;
+  color: #888;
+}
+.record-val {
+  font-size: 25rpx;
+  color: #555;
+}
+.list-end {
+  text-align: center;
+  font-size: 24rpx;
+  color: #aaa;
+  padding: 16rpx 0 40rpx;
+}

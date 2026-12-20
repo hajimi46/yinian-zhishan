@@ -1,0 +1,46 @@
+<view class="page love-page">
+  <!-- 状态栏占位 -->
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <!-- 自定义导航：返回 + 橙色标题 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="onBack"><image class="nav-back-img" src="/img/img/common/return.png"></image></view>
+    <text class="nav-title">我的爱心</text>
+  </view>
+
+  <scroll-view class="scroll-area" scroll-y>
+    <view class="love-list">
+      <view class="love-card" wx:for="{{list}}" wx:key="index">
+        <view class="love-head">
+          <text class="love-title">{{item.title}}</text>
+          <text class="love-status">{{item.status}}</text>
+        </view>
+        <view class="love-line"><text class="love-key">活动时间：</text><text class="love-val">{{item.activityTime}}</text></view>
+        <view class="love-line"><text class="love-key">捐赠物品：</text><text class="love-val">{{item.item}}</text></view>
+        <view class="love-line"><text class="love-key">捐赠金额：</text><text class="love-val">{{item.amount}}</text></view>
+      </view>
+    </view>
+
+    <view class="list-end">没有更多了</view>
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <!-- 底部去录入按钮 -->
+  <view class="entry-bar">
+    <view class="entry-btn" bindtap="onGoEntry" hover-class="hover">去录入</view>
+  </view>
+
+  <view class="tabbar">
+    <view class="tabbar-item" data-tab="home" data-url="/pages/lanhu_shouye/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/home.png"></image>
+      <text class="tabbar-text">首页</text>
+    </view>
+    <view class="tabbar-item" data-tab="activity" data-url="/pages/lanhu_zhiyuanhuodong/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/sign.png"></image>
+      <text class="tabbar-text">食堂签到</text>
+    </view>
+    <view class="tabbar-item on" data-tab="my" data-url="/pages/lanhu_wode/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/my_act.png"></image>
+      <text class="tabbar-text">我的</text>
+    </view>
+  </view>
+</view>

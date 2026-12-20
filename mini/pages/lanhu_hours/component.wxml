@@ -1,0 +1,42 @@
+<view class="page hours-page">
+  <!-- 状态栏占位 -->
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+  <!-- 返回箭头 -->
+  <view class="back-bar">
+    <view class="nav-back" bindtap="onBack"><image class="nav-back-img" src="/img/img/common/return.png"></image></view>
+  </view>
+
+  <scroll-view class="scroll-area" scroll-y>
+    <!-- 累计时长 -->
+    <view class="total-block">
+      <text class="total-title">总共累计服务时长：</text>
+      <text class="total-value">{{totalHours}}</text>
+    </view>
+
+    <!-- 记录列表 -->
+    <view class="record-list">
+      <view class="record-card" wx:for="{{records}}" wx:key="index">
+        <text class="record-title">{{item.title}}</text>
+        <view class="record-line"><text class="record-key">签到时间：</text><text class="record-val">{{item.signTime}}</text></view>
+        <view class="record-line"><text class="record-key">服务时长：</text><text class="record-val">{{item.duration}}</text></view>
+      </view>
+    </view>
+
+    <view class="list-end">没有更多了</view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tabbar-item" data-tab="home" data-url="/pages/lanhu_shouye/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/home.png"></image>
+      <text class="tabbar-text">首页</text>
+    </view>
+    <view class="tabbar-item" data-tab="activity" data-url="/pages/lanhu_zhiyuanhuodong/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/sign.png"></image>
+      <text class="tabbar-text">食堂签到</text>
+    </view>
+    <view class="tabbar-item on" data-tab="my" data-url="/pages/lanhu_wode/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/my_act.png"></image>
+      <text class="tabbar-text">我的</text>
+    </view>
+  </view>
+</view>

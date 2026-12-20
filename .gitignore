@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+*.jar
+*.zip
+
+# 本地环境 / 隐私文件
+.env
+.env.*
+project.private.config.json
+*.docx
+*.pdf
+
+# 设计源文件（体积较大）
+*.psd
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db

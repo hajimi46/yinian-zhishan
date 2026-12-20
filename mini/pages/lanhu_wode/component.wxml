@@ -1,0 +1,60 @@
+<view class="page wode-page">
+  <scroll-view class="scroll-area" scroll-y>
+    <!-- 用户信息卡 -->
+    <view class="user-card">
+      <image class="avatar" src="{{avatar || '/img/img/morentouxiang.png'}}" mode="aspectFill"></image>
+      <view class="user-info" bindtap="onEditProfile" hover-class="hover">
+        <text class="user-name">{{user.name}}</text>
+        <text class="user-company" wx:if="{{user.company}}">所属公司：{{user.company}}</text>
+      </view>
+      <!-- 图2：方框+铅笔 编辑图标，点击跳转到「我的信息」 -->
+      <view class="edit-icon" bindtap="onEditProfile" hover-class="hover"></view>
+    </view>
+
+    <!-- 三项统计（还原设计图：标签 + 星星 + 蓝色数值） -->
+    <view class="stat-card">
+      <view class="stat-row">
+        <text class="stat-label">服务时长：</text>
+        <text class="stat-stars">★★★★★</text>
+        <text class="stat-value">{{user.hours}}小时</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-label">爱心次数：</text>
+        <text class="stat-stars">★★★★★</text>
+        <text class="stat-value">{{user.loves}}次</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-label">爱心金额：</text>
+        <text class="stat-stars crown">♛♛♛♛♛</text>
+        <text class="stat-value">{{user.amount}}元</text>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-card">
+      <view class="menu-item" wx:for="{{menus}}" wx:key="key" data-key="{{item.key}}" bindtap="onMenu" hover-class="hover">
+        <image class="menu-icon" src="{{item.icon}}"></image>
+        <text class="menu-text">{{item.text}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="logout-btn" bindtap="onLogout" hover-class="hover">退出登录</view>
+    <view class="version">版本号：1.0.0</view>
+  </scroll-view>
+
+  <view class="tabbar">
+    <view class="tabbar-item" data-tab="home" data-url="/pages/lanhu_shouye/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/home.png"></image>
+      <text class="tabbar-text">首页</text>
+    </view>
+    <view class="tabbar-item" data-tab="activity" data-url="/pages/lanhu_zhiyuanhuodong/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/sign.png"></image>
+      <text class="tabbar-text">签到</text>
+    </view>
+    <view class="tabbar-item on" data-tab="my" data-url="/pages/lanhu_wode/component" bindtap="onTabBar">
+      <image class="tabbar-icon" src="/img/img/botton/my_act.png"></image>
+      <text class="tabbar-text">我的</text>
+    </view>
+  </view>
+</view>

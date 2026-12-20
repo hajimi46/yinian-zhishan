@@ -1,0 +1,278 @@
+.detail-page {
+  background: #fff6e8;
+}
+.status-bar {
+  background: #fff6e8;
+  flex-shrink: 0;
+}
+.scroll-area {
+  background: #fff6e8;
+}
+
+/* 顶部大图 */
+.detail-banner {
+  position: relative;
+  width: 100%;
+  height: 440rpx;
+  background: #ffe0b0;
+}
+.detail-cover {
+  width: 100%;
+  height: 100%;
+}
+.banner-back {
+  position: absolute;
+  left: 24rpx;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.nav-back-img {
+  width: 34rpx;
+  height: 34rpx;
+  filter: brightness(0);
+}
+
+/* 上浮白色卡片 */
+.main-card {
+  margin: -60rpx 24rpx 0;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx 36rpx;
+  position: relative;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.06);
+}
+.detail-title {
+  display: block;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 28rpx;
+}
+
+.meta-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.meta-left {
+  flex: 1;
+}
+.meta-key {
+  font-size: 25rpx;
+  color: #666;
+}
+.meta-deadline {
+  font-size: 25rpx;
+  color: #e64340;
+  font-weight: 600;
+}
+.countdown {
+  font-size: 24rpx;
+  color: #888;
+}
+.quota-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 28rpx;
+}
+.quota-value {
+  font-size: 25rpx;
+  color: #333;
+}
+.waitlist-inline {
+  color: #e08a2e;
+}
+
+/* 分区标题 */
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  padding: 24rpx 0 18rpx;
+  border-top: 1rpx solid #f2f2f2;
+}
+.detail-sec {
+  margin-top: 8rpx;
+}
+
+/* 活动规则 */
+.rule-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 60rpx;
+}
+.rule-key {
+  font-size: 25rpx;
+  color: #888;
+  width: 150rpx;
+  flex-shrink: 0;
+}
+.rule-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 10rpx;
+}
+.rule-value {
+  font-size: 25rpx;
+  color: #444;
+}
+.state-ok {
+  font-size: 25rpx;
+  color: #1d9e75;
+}
+.state-normal {
+  font-size: 25rpx;
+  color: #e08a2e;
+}
+
+/* 活动地点 */
+.section-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border-top: 1rpx solid #f2f2f2;
+}
+.section-head .section-title {
+  border-top: none;
+  flex: 1;
+}
+.nav-btn {
+  background: #6aa84f;
+  color: #fff;
+  font-size: 23rpx;
+  padding: 10rpx 22rpx;
+  border-radius: 8rpx;
+}
+.location-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 8rpx 0 12rpx;
+}
+.location-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+.location-text {
+  flex: 1;
+  font-size: 25rpx;
+  color: #555;
+  line-height: 1.5;
+}
+.location-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  line-height: 1;
+}
+
+/* 活动详情 */
+.detail-block {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+}
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #5b9bd5;
+  margin-top: 12rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+.block-text {
+  flex: 1;
+  font-size: 25rpx;
+  color: #666;
+  line-height: 1.7;
+}
+.block-label {
+  color: #444;
+  font-weight: 500;
+}
+
+.bottom-space {
+  height: 40rpx;
+}
+
+/* 底部操作栏 */
+.action-bar {
+  height: 128rpx;
+  background: #fff;
+  border-top: 1rpx solid #ededed;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 28rpx;
+  flex-shrink: 0;
+}
+.join-btn {
+  flex: 1;
+  background: linear-gradient(90deg, #ff8a3d, #f26522);
+  color: #fff;
+  font-size: 30rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  margin-right: 18rpx;
+}
+.join-btn.waitlist {
+  background: linear-gradient(90deg, #f5a623, #e08a2e);
+  color: #fff;
+}
+.join-btn.cancel {
+  background: #fff;
+  color: #999;
+  border: 2rpx solid #ddd;
+}
+.join-btn.done {
+  background: #e0e0e0;
+  color: #999;
+}
+.sign-btn {
+  flex: 1;
+  background: #6aa84f;
+  color: #fff;
+  font-size: 30rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border-radius: 44rpx;
+}
+
+/* 签到完成态 + 加载失败态 */
+.sign-btn.signed {
+  background: #e8e8e8;
+  color: #999;
+}
+.detail-fail {
+  position: fixed;
+  left: 0; right: 0; top: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #999;
+  font-size: 28rpx;
+}
+.retry-btn {
+  margin-top: 24rpx;
+  padding: 14rpx 48rpx;
+  background: #f26522;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+}

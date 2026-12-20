@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/lanhu_shouye/component",
+    "pages/lanhu_zhiyuanhuodong/component",
+    "pages/lanhu_wode/component",
+    "pages/lanhu_wodexinxi/component",
+    "pages/lanhu_hours/component",
+    "pages/lanhu_cert/component",
+    "pages/lanhu_love/component",
+    "pages/lanhu_loveentry/component",
+    "pages/lanhu_denglu/component",
+    "pages/lanhu_gerenzhuce/component",
+    "pages/lanhu_qiyezhuce/component",
+    "pages/lanhu_biaozhanggongshi/component",
+    "pages/lanhu_qiyexiangqing/component",
+    "pages/lanhu_zhiyuanhuodongxiangqing/component",
+    "pages/avatar-crop/component"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F26522",
+    "navigationBarTitleText": "一念之善",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F7F7F7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

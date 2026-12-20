@@ -1,0 +1,35 @@
+.stat-page { display: flex; flex-direction: column; gap: 16px; }
+.page-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.page-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: #303133; }
+.page-head p { margin: 0; font-size: 13px; color: #909399; }
+
+.card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.stat-card {
+  background: #fff; border: 1px solid #f0f0f0; border-radius: 12px; padding: 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.stat-icon {
+  width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.stat-value { font-size: 26px; font-weight: 700; line-height: 1.1; color: #303133; }
+.stat-value span { font-size: 13px; font-weight: 400; color: #909399; margin-left: 3px; }
+.stat-label { font-size: 13px; color: #909399; margin-top: 4px; }
+
+.chart-card { border-radius: 12px; }
+.chart-head { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+
+.rank-card { border-radius: 12px; margin-top: 14px; }
+.rank-head { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.rank-no { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 6px; font-weight: 700; font-size: 12px; background: #f2f3f5; color: #909399; }
+.rank-no.top1 { background: #F26522; color: #fff; }
+.rank-no.top2 { background: #f0a35e; color: #fff; }
+.rank-no.top3 { background: #f5c26b; color: #fff; }
+.star-cell { color: #f5a623; letter-spacing: 1px; font-size: 13px; }
+
+@media (max-width: 1200px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}

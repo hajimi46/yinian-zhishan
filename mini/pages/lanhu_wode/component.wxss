@@ -1,0 +1,132 @@
+.wode-page {
+  background: #fff5e6;
+}
+.user-card {
+  margin: 24rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 36rpx 28rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-shadow: 0 6rpx 24rpx rgba(242, 101, 34, 0.08);
+}
+.avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  margin-right: 24rpx;
+}
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.user-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+.user-company {
+  font-size: 24rpx;
+  color: #999;
+}
+/* 图2 编辑图标：方框 + 铅笔，黑色线条 */
+.edit-icon {
+  width: 44rpx;
+  height: 44rpx;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTU1NTU1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTExIDRINGEyIDIgMCAwIDAtMiAydjE0YTIgMiAwIDAgMCAyIDJoMTRhMiAyIDAgMCAwIDItMnYtNyIvPjxwYXRoIGQ9Ik0xOC41IDIuNWEyLjEyMSAyLjEyMSAwIDAgMSAzIDNMMTIgMTVsLTQgMSAxLTQgOS41LTkuNXoiLz48L3N2Zz4=");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.stat-card {
+  margin: 0 24rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 12rpx 28rpx;
+}
+.stat-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 84rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.stat-row:last-child {
+  border-bottom: none;
+}
+.stat-label {
+  font-size: 28rpx;
+  color: #444;
+  width: 150rpx;
+}
+.stat-stars {
+  flex: 1;
+  font-size: 28rpx;
+  color: #f5a623;
+  letter-spacing: 2rpx;
+}
+.stat-stars.crown {
+  color: #f5a623;
+  font-size: 32rpx;
+}
+.stat-value {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #4a90e2;
+}
+
+.menu-card {
+  margin: 0 24rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.menu-item {
+  height: 100rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 28rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.menu-item:last-child {
+  border-bottom: none;
+}
+.menu-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 20rpx;
+}
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #444;
+}
+.menu-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+}
+
+.logout-btn {
+  margin: 0 24rpx 20rpx;
+  background: linear-gradient(90deg, #ff8a3d, #f26522);
+  border-radius: 44rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #fff;
+}
+.version {
+  text-align: center;
+  font-size: 22rpx;
+  color: #bbb;
+  padding-bottom: 40rpx;
+}

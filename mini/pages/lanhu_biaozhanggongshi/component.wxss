@@ -1,0 +1,108 @@
+.seg-tabs {
+  display: flex;
+  flex-direction: row;
+  background: #fff;
+  padding: 0 24rpx;
+  height: 88rpx;
+  align-items: center;
+}
+.seg-tab {
+  font-size: 29rpx;
+  color: #999;
+  margin-right: 48rpx;
+  padding: 10rpx 0;
+  position: relative;
+}
+.seg-tab.active {
+  color: #f26522;
+  font-weight: 500;
+}
+.seg-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 44rpx;
+  height: 6rpx;
+  background: #f26522;
+  border-radius: 3rpx;
+}
+
+.rank-head {
+  display: flex;
+  flex-direction: row;
+  padding: 24rpx 32rpx 16rpx;
+}
+.rank-label {
+  flex: 1;
+  text-align: center;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.rank-list {
+  padding: 0 24rpx;
+}
+.rank-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.rank-badge {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9a52, #f26522);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+.rank-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-right: 16rpx;
+}
+.rank-name {
+  font-size: 27rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+.rank-desc {
+  font-size: 20rpx;
+  color: #aaa;
+  line-height: 1.4;
+}
+.rank-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.rank-stat {
+  font-size: 23rpx;
+  color: #f26522;
+  margin-bottom: 4rpx;
+}
+.unit {
+  font-size: 18rpx;
+  color: #999;
+  margin-left: 2rpx;
+}
+
+.list-end {
+  text-align: center;
+  font-size: 22rpx;
+  color: #bbb;
+  padding: 24rpx 0 40rpx;
+}

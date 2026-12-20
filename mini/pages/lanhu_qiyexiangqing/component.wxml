@@ -1,0 +1,48 @@
+<view class="page" wx:if="{{enterprise}}">
+  <view class="nav-header">
+    <view class="nav-back" bindtap="onBack"><image class="nav-back-img" src="/img/img/common/return.png"></image></view>
+    <text class="nav-title">企业详情</text>
+  </view>
+  <scroll-view class="scroll-area" scroll-y>
+    <!-- 志愿者列表 -->
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">志愿者列表</text>
+        <text class="section-more" bindtap="onMoreVolunteers">更多 ›</text>
+      </view>
+      <view class="vol-table">
+        <view class="vol-row vol-th">
+          <text>姓名</text><text>服务时长</text><text>爱心次数</text>
+        </view>
+        <view class="vol-row" wx:for="{{volunteers}}" wx:key="name">
+          <text>{{item.name}}</text><text>{{item.hours}}</text><text>{{item.loves}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 企业简介 -->
+    <view class="section">
+      <text class="intro">{{enterprise.desc}}</text>
+    </view>
+
+    <!-- 统计数据 -->
+    <view class="section">
+      <view class="stat-grid">
+        <view class="stat-box"><text class="stat-num">{{enterprise.hours}}</text><text class="stat-name">员工服务时长(h)</text></view>
+        <view class="stat-box"><text class="stat-num">{{enterprise.amount}}</text><text class="stat-name">累积爱心金额(元)</text></view>
+        <view class="stat-box"><text class="stat-num">{{enterprise.loves}}</text><text class="stat-name">累积爱心次数</text></view>
+        <view class="stat-box"><text class="stat-num">869</text><text class="stat-name">企业服务次数</text></view>
+      </view>
+    </view>
+
+    <!-- 管理员 -->
+    <view class="section admin-card" bindtap="onCall" hover-class="hover">
+      <image class="admin-avatar" src="/img/img/morentouxiang.png"></image>
+      <view class="admin-info">
+        <text class="admin-name">{{enterprise.name}}</text>
+        <text class="admin-meta">管理员：王先生 · 161716287162</text>
+      </view>
+      <text class="admin-call">联系 ›</text>
+    </view>
+  </scroll-view>
+</view>
